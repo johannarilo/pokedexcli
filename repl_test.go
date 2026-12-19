@@ -33,29 +33,15 @@ func TestCleanInput(t *testing.T)  {
 
 	for _, c := range cases {
 		actual := cleanInput(c.input)
-		// Check the length of the actual slice
-		// if they don't match, use t.Errorf and continue to the next case
 		if len(actual) != len(c.expected) {
-			t.Errorf(`
-			FAIL: mismatched lengths
-			Expecting: %d
-			Actual: %d
-			`, len(c.expected), len(actual))
+			t.Errorf("lengths don't match: '%v' vs '%v'", actual, c.expected)
 			continue
 		}
 		for i := range actual {
 			word := actual[i]
 			expectedWord := c.expected[i]
-			// Check each word in the slice
-			// if they don't match, use t.Errorf to print an error message
-			// and fail the test
 			if word != expectedWord {
-				t.Errorf(`
-				FAIL: mismatched words
-				Expecting: %s
-				Actual: %s
-				`, expectedWord, word)
-				break
+				t.Errorf("cleanInput(%v) == %v, expected %v", c.input, actual, c.expected)
 			}
 		}
 	}
