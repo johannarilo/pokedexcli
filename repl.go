@@ -9,6 +9,8 @@ import (
 
 type config struct {
 	commands map[string]cliCommand
+	Next     *string
+	Previous *string
 }
 
 func startRepl(cfg *config) {
@@ -62,6 +64,16 @@ func getCommands() map[string]cliCommand {
 			name:        "exit",
 			description: "Exit the Pokedex",
 			callback:    commandExit,
+		},
+		"map": {
+			name:        "map",
+			description: "next 20 locations",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "previous 20 locations",
+			callback:    commandMapBack,
 		},
 	}
 }
