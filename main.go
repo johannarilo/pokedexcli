@@ -7,10 +7,12 @@ import (
 )
 
 func main() {
-	pokeClient := pokeapi.NewClient(5*time.Second, time.Minute*5)
+	pokeClient := pokeapi.NewClient(5*time.Second, 5*time.Minute)
+	pokePokedex := pokeapi.NewPokedex()
 	cfg := &config{
-		commands:      getCommands(),
-		pokeapiClient: pokeClient,
+		commands:       getCommands(),
+		pokeapiClient:  pokeClient,
+		pokeapiPokedex: pokePokedex,
 	}
 	startRepl(cfg)
 }
