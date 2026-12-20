@@ -12,7 +12,7 @@ func commandCatch(cfg *config, args ...string) error {
 	}
 
 	name := args[0]
-	if _, ok := cfg.pokeapiPokedex.Get(name); ok {
+	if _, ok := cfg.caughtPokemon[name]; ok {
 		fmt.Printf("you've already caught %s\n", name)
 		return nil
 	}
@@ -33,6 +33,6 @@ func commandCatch(cfg *config, args ...string) error {
 
 	fmt.Printf("%s was caught!\n", pokemon.Name)
 
-	cfg.pokeapiPokedex.Add(pokemon.Name, pokemon)
+	cfg.caughtPokemon[pokemon.Name] = pokemon
 	return nil
 }
